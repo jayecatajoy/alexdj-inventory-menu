@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Alex Inventory</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">▤</span> Alex Inventory</a>
+      <span class="local-label"><span aria-hidden="true"></span> Local workbook</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>Inventory workspace</h1>
+      <p>Open your Excel workbook to manage items, record stock movements, and print reports.</p>
+    </section>
+    <section class="workbook" aria-label="Workbook">
+      <div class="workbook-icon" aria-hidden="true">▦</div>
+      <div class="file-state"><strong id="filename">No workbook open</strong><span id="file-detail" role="status">Open an .xlsx or start with the blank template.</span></div>
+      <div class="file-actions">
+        <label class="button secondary" for="open-file" tabindex="0" id="open-label">Open workbook</label>
+        <input type="file" accept=".xlsx" id="open-file" hidden>
+        <button class="button primary" type="button" id="save-file" disabled>Save workbook</button>
+      </div>
+    </section>
+    <p class="template"><a href="Inventory.xlsx" download>Download blank workbook</a></p>
+    <p id="page-error" class="error" role="alert" hidden></p>
+    <section class="actions-section" aria-labelledby="actions-heading">
+      <h2 id="actions-heading">Inventory actions</h2>
+      <div class="action-grid" id="actions"></div>
+      <button type="button" id="history-button" class="text-button" disabled>View transaction history and corrections <span aria-hidden="true">→</span></button>
+    </section>
+  </main>
+  <dialog id="workflow" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <h2 id="dialog-title"></h2><button type="button" class="close-button" id="close-dialog" aria-label="Close">×</button>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+  <section id="report-preview" hidden>
+    <div class="report-toolbar"><button class="button secondary" id="close-report" type="button">Back</button><button class="button primary" id="print-report" type="button">Print / Save as PDF</button></div>
+    <article id="print-content"></article>
+  </section>
+</body>
+</html>
